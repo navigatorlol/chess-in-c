@@ -1,0 +1,12 @@
+#ifndef VISUALS_H
+#define VISUALS_H
+
+#include <SDL2/SDL.h>
+
+void draw_board(SDL_Renderer *r, int b, int h);
+void reset(SDL_Renderer *r);
+void draw_piecess(SDL_Renderer *r, int b, int h, char *pieces);
+int visuals_init(void);
+void visuals_draw_piece(SDL_Renderer *renderer, const char *symbol, int x, int y, SDL_Color color);
+void visuals_quit(void);
+#endif

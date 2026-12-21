@@ -40,26 +40,30 @@ int main(void)
     SDL_Event e;
     VARS game=define_game_vars(true);
     int breite, hoehe;
+    int mouse_x, mouse_y;
 
     SDL_GetWindowSize(window, &breite, &hoehe);
     printf("Fenstergröße: %d x %d\n", breite, hoehe);
     visuals_init();
     while (running) {
+        //VISUALS
+        reset(renderer);
+        draw_board(renderer, breite, hoehe);
+        draw_piecess(renderer, breite, hoehe, game);
         while (SDL_PollEvent(&e)) {
             if (e.type == SDL_QUIT) {
                 running = 0;
             }
             else if (e.type == SDL_MOUSEBUTTONDOWN) {
-                on_mouse_click(e.motion, breite, hoehe, game);
+                on_mouse_click(e.motion, breite, hoehe, &game);
             }
+            mouse_y=e.motion.y;
+            mouse_x=e.motion.x;
         }
-        //VISUALS
-        reset(renderer);
-        draw_board(renderer, breite, hoehe);
-        draw_piecess(renderer, breite, hoehe, game);
+        if(game.in_hand_x!=8 && game.in_hand_y!=8){
+            draw_in_hand(mouse_x, mouse_y, renderer, game);
+        }
         //GAME LOGIC
-        // PLANE p=pl(game.pattern);
-        // Den fertigen Frame anzeigen
         SDL_RenderPresent(renderer);
         SDL_Delay(16);
     }

@@ -12,7 +12,7 @@ typedef struct game_var {
 
 VARS define_game_vars(bool start);
 
-void on_mouse_click(SDL_MouseMotionEvent E, int b, int h, VARS game);
+void on_mouse_click(SDL_MouseMotionEvent E, int b, int h, VARS* game);
 
 bool get_col(char p);
 #endif

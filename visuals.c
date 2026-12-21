@@ -50,34 +50,16 @@ char *getUCode(char p){
     return NULL;
 }
 
-void draw_piecess(SDL_Renderer *r, int b, int h, char *pieces){
+void draw_piecess(SDL_Renderer *r, int b, int h, VARS game){
     SDL_Color weiss = {255, 255, 255, 255};
     SDL_Color schwarz = {20, 20, 20, 255};
     float lcornor=(b/2)-(h/3.5);
+    int offset=20;
 
-    int mult=1;
-    char *p=" ";
-    int x=0;
-    int y=0;
-    for(int i=0; i<strlen(pieces); i++){
-        // printf("\n%c\n", pieces[i]);
-        if(isdigit(pieces[i])){
-            mult=pieces[i]-'0';
-        }
-        else if(isalpha(pieces[i])){
-            p=getUCode(pieces[i]);
-        }
-        else{
-            mult=1;
-            p=NULL;
-        }
-        //implement the drawer
-        for(int j=0;j<mult;j++){
-            visuals_draw_piece(r, p, x*(b/9.33333)+lcornor, y*(b/9.33333), schwarz);
-            x++;
-            if(x>8){
-                y++;
-                x=0;
+    for(int i=0;i<8;i++){
+        for(int j=0;j<8;j++){
+            if(game.in_hand_x!=i || game.in_hand_y!=j){ 
+                visuals_draw_piece(r, getUCode(game.pattern[j][i]), offset+i*(b/9.33333)+lcornor, offset+j*(b/9.33333), schwarz);
             }
         }
     }
@@ -104,8 +86,7 @@ void visuals_draw_piece(SDL_Renderer *r, const char *s, int x, int y, SDL_Color 
     }
     SDL_Surface *surface = TTF_RenderUTF8_Blended(piece_font, s, color);
     if (surface == NULL) {
-        fprintf(stderr, "Figur konnte nicht gerendert werden: %s\n",
-                TTF_GetError());
+        // fprintf(stderr, "Figur konnte nicht gerendert werden: %s\n", TTF_GetError());
         return;
     }
     SDL_Texture *texture = SDL_CreateTextureFromSurface(r, surface);

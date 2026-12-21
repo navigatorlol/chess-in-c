@@ -4,7 +4,6 @@
 #include "game.h"
 #include <stdbool.h>
 
-
 int main(void)
 {
     if (SDL_Init(SDL_INIT_VIDEO) != 0) {
@@ -50,18 +49,21 @@ int main(void)
             if (e.type == SDL_QUIT) {
                 running = 0;
             }
+            else if (e.type == SDL_MOUSEBUTTONDOWN) {
+                on_mouse_click(e.motion, breite, hoehe, game);
+            }
         }
         //VISUALS
         reset(renderer);
         draw_board(renderer, breite, hoehe);
-        draw_piecess(renderer, breite, hoehe, game.pattern);
+        draw_piecess(renderer, breite, hoehe, game);
         //GAME LOGIC
-        PLANE p=pl(game.pattern);
+        // PLANE p=pl(game.pattern);
         // Den fertigen Frame anzeigen
         SDL_RenderPresent(renderer);
         SDL_Delay(16);
     }
-    printf("\n%s\n", game.pattern);
+    // printf("\n%s\n", game.pattern);
 
     SDL_DestroyRenderer(renderer);
     SDL_DestroyWindow(window);

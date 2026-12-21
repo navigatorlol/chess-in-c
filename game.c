@@ -1,59 +1,59 @@
 #include "game.h"
 #include <stdio.h>
-#include <stdbool.h>
-#include <stddef.h>
-#include <ctype.h>
 #include <string.h>
 
-VARS define_game_vars(bool start){
-    VARS v={};
-    if(start){
-        v.pattern="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR";
+#include <stdbool.h>
+#include <SDL2/SDL.h>
+
+VARS define_game_vars(bool start)
+{
+    VARS v={0};
+    const char *rows[8]={
+        "rnbqkbnr",
+        "pppppppp",
+        "........",
+        "........",
+        "........",
+        "........",
+        "PPPPPPPP",
+        "RNBQKBNR"
+    };
+    for (int row=0; row<8; row++) {
+        memcpy(v.pattern[row], rows[row], 8);
     }
-    else{
-        v.pattern="RNBQKBNR/PPPPPPPP/8/8/8/8/pppppppp/rnbqkbnr";
-    }
+    int in_hand_x=10;
+    int in_hand_y=10;
     return v;
 }
 
-PLANE pl(char *s){
-    PLANE p={};
-
-    int mult=1;
-    int x=0;
-    int y=0;
-    for(int i=0; i<strlen(s); i++){
-        if(isdigit(s[i])){
-            mult=s[i]-'0';
-            for(int j=0;j<mult;j++){
-                p.plane[x][y]=' ';
-                x++;
-                if(x>8){
-                    y++;
-                    x=0;
-                }
-            }
-        }
-        else if(s[i]=='/'){
-            mult=1;
-        }
-        else{
-            for(int j=0;j<mult;j++){
-                p.plane[x][y]=s[x+y];
-                x++;
-                if(x>8){
-                    y++;
-                    x=0;
-                }
-            }
-        }
-    }
-    //print the shit
+void on_mouse_click(SDL_MouseMotionEvent E, int b, int h, VARS game){
+    printf("mouse pressed at: x: %d\ty:%d\n", E.x, E.y);
+    float lcornor=(b/2)-(h/3.5);
     for(int i=0;i<8;i++){
         for(int j=0;j<8;j++){
-            printf(" %c", p.plane[j][i]);
+            if(E.x>j*((b/9.33333))+lcornor && E.x<(j+1)*((b/9.33333))+lcornor){
+                if(E.y>i*((b/9.33333)) && E.y<(i+1)*((b/9.33333))){
+                    // printf("mouse in row: %d\t", j+1);
+                    // printf("mouse in col: %d\n", i+1);
+                    // printf("piece is white: %b\n", get_col(game.pattern[i][j]));
+                    if(get_col(game.pattern[i][j])){
+                        game.in_hand_y=i;
+                        game.in_hand_x=j;
+                        printf("in hand pos: x: %d\t y: %d\n", game.in_hand_x, game.in_hand_y);
+                    }
+                }
+            }
         }
-        printf("\n");
     }
-    return p;
+}
+
+
+bool get_col(char p){
+    if (p == 'K') return true;
+    if (p == 'Q') return true;
+    if (p == 'R') return true;
+    if (p == 'B') return true;
+    if (p == 'N') return true;
+    if (p == 'P') return true;
+    return false;
 }

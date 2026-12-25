@@ -30,11 +30,7 @@ VARS define_game_vars(bool start)
 
 
 void on_mouse_click(SDL_MouseMotionEvent E, int b, int h, VARS* game){
-    // printf("mouse pressed at: x: %d\ty:%d\n", E.x, E.y);
-    // printf("in hand pos: x: %d\t y: %d\n", game->in_hand_x, game->in_hand_y);
     SDL_Point tile=get_tile(E.x, E.y, b, h);
-    // int x_tile=tile.x;
-    // int y_tile=tile.y;
     if((game->in_hand_x==8 && game->in_hand_y==8)){
         if(get_col(game->pattern[tile.y][tile.x]) == game->turn){
             game->col_in_hand=get_col(game->pattern[tile.y][tile.x]);
@@ -47,7 +43,6 @@ void on_mouse_click(SDL_MouseMotionEvent E, int b, int h, VARS* game){
         game->pattern[game->in_hand_y][game->in_hand_x]=' ';
         game->in_hand_y=8;
         game->in_hand_x=8;
-        // game->col_in_hand=game->turn;
         if(game->turn==false)game->turn=true;
         else game->turn=false;
     }
@@ -59,20 +54,8 @@ bool is_legal(VARS* g, SDL_Point t){
 }
 
 int get_col(char p){
-    if (p == 'k') return 0;
-    if (p == 'q') return 0;
-    if (p == 'r') return 0;
-    if (p == 'b') return 0;
-    if (p == 'n') return 0;
-    if (p == 'p') return 0;
-
-    if (p == 'K') return 1;
-    if (p == 'Q') return 1;
-    if (p == 'R') return 1;
-    if (p == 'B') return 1;
-    if (p == 'N') return 1;
-    if (p == 'P') return 1;
-    printf("\nempty space lol\n");
+    if (p == 'k' || p=='q' || p=='r' || p=='b' || p=='n' || p=='p') return 0;
+    if (p == 'K' || p=='Q' || p=='R' || p=='B' || p=='N' || p=='P') return 1;
     return 2;
 }
 

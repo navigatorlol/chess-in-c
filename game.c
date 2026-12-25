@@ -56,6 +56,7 @@ bool is_legal(VARS* g, SDL_Point t){
 int get_col(char p){
     if (p == 'k' || p=='q' || p=='r' || p=='b' || p=='n' || p=='p') return 0;
     if (p == 'K' || p=='Q' || p=='R' || p=='B' || p=='N' || p=='P') return 1;
+    //2 is empty space
     return 2;
 }
 

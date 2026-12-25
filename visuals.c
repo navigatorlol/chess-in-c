@@ -51,7 +51,6 @@ char *getUCode(char p){
 }
 
 void draw_piecess(SDL_Renderer *r, int b, int h, VARS game){
-    SDL_Color weiss = {255, 255, 255, 255};
     SDL_Color schwarz = {20, 20, 20, 255};
     float lcornor=(b/2)-(h/3.5);
     int offset=20;
@@ -106,7 +105,6 @@ void visuals_quit(void){
     TTF_Quit();
 }
 
-//!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 void draw_in_hand(int m_x, int m_y, SDL_Renderer *r, VARS g){
     SDL_Color schwarz = {20, 20, 20, 255};
     visuals_draw_piece(r, getUCode(g.pattern[g.in_hand_y][g.in_hand_x]), m_x-40, m_y-40, schwarz);

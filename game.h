@@ -13,12 +13,12 @@ typedef struct game_var {
 } VARS;
 
 
+
+char* pattern_list(VARS* g);
 VARS define_game_vars(bool start);
-
 void on_mouse_click(SDL_MouseMotionEvent E, int b, int h, VARS* game);
-
 int get_col(char p);
-
 bool is_legal(VARS* g, SDL_Point t);
 SDL_Point get_tile(int x, int y, int b, int h);
+
 #endif

@@ -1,4 +1,6 @@
 #include "game.h"
+#include "legal.h"
+
 #include <stdio.h>
 #include <string.h>
 
@@ -29,6 +31,7 @@ VARS define_game_vars(bool start)
 }
 
 
+
 void on_mouse_click(SDL_MouseMotionEvent E, int b, int h, VARS* game){
     SDL_Point tile=get_tile(E.x, E.y, b, h);
     if((game->in_hand_x==8 && game->in_hand_y==8)){
@@ -48,9 +51,43 @@ void on_mouse_click(SDL_MouseMotionEvent E, int b, int h, VARS* game){
     }
 }
 
+////////////////////!!!!!!!!!!!!!!!!!!!!!!!!!!////////////////////
 bool is_legal(VARS* g, SDL_Point t){
+    // char* list=pattern_list(g);
+    // for(int i=0;i<64;i++){
+    //     printf("%c", list[i]);
+    // }
+
+    LEGAL_PATTERN l=define_legal_pattern();
+
+    if(g->pattern[g->in_hand_y][g->in_hand_x]=='B'){
+        printf("\nbishop in hand\n");
+        //work through the legal directions of bishop
+        legal_bishop(g, &l);
+    }
+    //print the legal pattern 
+    for(int i=0;i<8;i++){
+        for(int j=0;j<8;j++){
+            printf("%d", l.pattern[i][j]);
+        }
+        printf("\n");
+    }
+    // printf("\n");
+    //checks if color is opposite
     if (get_col(g->pattern[g->in_hand_y][g->in_hand_x]) != get_col(g->pattern[t.y][t.x]) || get_col(g->pattern[t.y][t.x])==2) return true;
+    
+    // free(list);
     return false;
+}
+
+char* pattern_list(VARS* g){
+    char* list=malloc(sizeof(char)*64);
+    for(int i=0;i<8;i++){
+        for(int j=0;j<8;j++){
+            list[i+j*8]=g->pattern[j][i];
+        }
+    }
+    return list;
 }
 
 int get_col(char p){

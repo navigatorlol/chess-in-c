@@ -27,6 +27,9 @@ void legal_bishop(VARS *g, LEGAL_PATTERN *p){
     //calc mv in nw
     for(int i=1;i<=min(n, w);i++){
         if(get_col(g->pattern[g->in_hand_y-i][g->in_hand_x-i]) != 2){
+            if(get_col(g->pattern[g->in_hand_y-i][g->in_hand_x-i]) == !get_col(g->turn)){
+                p->pattern[g->in_hand_y-i][g->in_hand_x-i] = true;
+            }
             break;
         }
         p->pattern[g->in_hand_y-i][g->in_hand_x-i] = true;
@@ -34,6 +37,9 @@ void legal_bishop(VARS *g, LEGAL_PATTERN *p){
     //calc mv in sw
     for(int i=1;i<=min(s, w);i++){
         if(get_col(g->pattern[g->in_hand_y+i][g->in_hand_x-i]) != 2){
+            if(get_col(g->pattern[g->in_hand_y+i][g->in_hand_x-i]) == !get_col(g->turn)){
+                p->pattern[g->in_hand_y+i][g->in_hand_x-i] = true;
+            }
             break;
         }
         p->pattern[g->in_hand_y+i][g->in_hand_x-i] = true;
@@ -41,6 +47,9 @@ void legal_bishop(VARS *g, LEGAL_PATTERN *p){
     //calc mv in se
     for(int i=1;i<=min(s, e);i++){
         if(get_col(g->pattern[g->in_hand_y+i][g->in_hand_x+i]) != 2){
+            if(get_col(g->pattern[g->in_hand_y+i][g->in_hand_x+i]) == !get_col(g->turn)){
+                p->pattern[g->in_hand_y+i][g->in_hand_x+i] = true;
+            }
             break;
         }
         p->pattern[g->in_hand_y+i][g->in_hand_x+i] = true;
@@ -48,6 +57,9 @@ void legal_bishop(VARS *g, LEGAL_PATTERN *p){
     //calc mv in ne
     for(int i=1;i<=min(n, e);i++){
         if(get_col(g->pattern[g->in_hand_y-i][g->in_hand_x+i]) != 2){
+            if(get_col(g->pattern[g->in_hand_y-i][g->in_hand_x+i]) == !get_col(g->turn)){
+                p->pattern[g->in_hand_y-i][g->in_hand_x+i] = true;
+            }
             break;
         }
         p->pattern[g->in_hand_y-i][g->in_hand_x+i] = true;

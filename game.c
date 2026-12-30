@@ -1,5 +1,6 @@
 #include "game.h"
 #include "legal.h"
+#include "datastructs.h"
 
 #include <stdio.h>
 #include <string.h>
@@ -32,13 +33,27 @@ VARS define_game_vars(bool start)
 
 
 
-void on_mouse_click(SDL_MouseMotionEvent E, int b, int h, VARS* game){
+void on_mouse_click(SDL_MouseMotionEvent E, int b, int h, VARS* game, LEGAL_PATTERN* p){
     SDL_Point tile=get_tile(E.x, E.y, b, h);
     if((game->in_hand_x==8 && game->in_hand_y==8)){
         if(get_col(game->pattern[tile.y][tile.x]) == game->turn){
             game->col_in_hand=get_col(game->pattern[tile.y][tile.x]);
             game->in_hand_y=tile.y;
             game->in_hand_x=tile.x;
+            // generate legal moves
+            reset_legal_pattern(p);
+
+            legal_for_piece(game, p);
+            // legal_bishop(game, p);
+
+            //print the legal pattern 
+            for(int i=0;i<8;i++){
+                for(int j=0;j<8;j++){
+                    printf("%d", p->pattern[i][j]);
+                }
+                printf("\n");
+            }
+            printf("\n");
         }
     }
     else if(is_legal(game, tile)){
@@ -51,32 +66,21 @@ void on_mouse_click(SDL_MouseMotionEvent E, int b, int h, VARS* game){
     }
 }
 
+// legal check muss umgebaut werden
+// die legal moves muessen fuer jede figur erstellt werden und gespeichert werden (bitmap (HS))
+// beim ablegen soll in der dazugeheorigen bitmap nachgeguckt werden ob es legal ist (is_legal soll nur das tun)
 ////////////////////!!!!!!!!!!!!!!!!!!!!!!!!!!////////////////////
 bool is_legal(VARS* g, SDL_Point t){
-    // char* list=pattern_list(g);
-    // for(int i=0;i<64;i++){
-    //     printf("%c", list[i]);
+    // LEGAL_PATTERN l=define_legal_pattern();
+    // if(g->pattern[g->in_hand_y][g->in_hand_x]=='B'){
+    //     printf("\nbishop in hand\n");
+        //work through the legal directions of bishop
+        // legal_bishop(g, &l);
     // }
 
-    LEGAL_PATTERN l=define_legal_pattern();
-
-    if(g->pattern[g->in_hand_y][g->in_hand_x]=='B'){
-        printf("\nbishop in hand\n");
-        //work through the legal directions of bishop
-        legal_bishop(g, &l);
-    }
-    //print the legal pattern 
-    for(int i=0;i<8;i++){
-        for(int j=0;j<8;j++){
-            printf("%d", l.pattern[i][j]);
-        }
-        printf("\n");
-    }
-    // printf("\n");
     //checks if color is opposite
     if (get_col(g->pattern[g->in_hand_y][g->in_hand_x]) != get_col(g->pattern[t.y][t.x]) || get_col(g->pattern[t.y][t.x])==2) return true;
     
-    // free(list);
     return false;
 }
 

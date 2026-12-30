@@ -2,6 +2,8 @@
 #include <stdio.h>
 #include "visuals.h"
 #include "game.h"
+#include "legal.h"
+#include "datastructs.h"
 #include <stdbool.h>
 
 int main(void)
@@ -42,6 +44,7 @@ int main(void)
     int breite, hoehe;
     int mouse_x, mouse_y;
 
+    LEGAL_PATTERN legal=define_legal_pattern();
     SDL_GetWindowSize(window, &breite, &hoehe);
     printf("Fenstergröße: %d x %d\n", breite, hoehe);
     visuals_init();
@@ -55,7 +58,7 @@ int main(void)
                 running = 0;
             }
             else if (e.type == SDL_MOUSEBUTTONDOWN) {
-                on_mouse_click(e.motion, breite, hoehe, &game);
+                on_mouse_click(e.motion, breite, hoehe, &game, &legal);
             }
             mouse_y=e.motion.y;
             mouse_x=e.motion.x;
